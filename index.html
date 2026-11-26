@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seblak Nampol - Menu & Pemesanan</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff7ed;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #c4161c, #ff7518);
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    header h1 {
+      font-size: 36px;
+      margin: 0 0 10px;
+    }
+
+    nav {
+      background: #941015;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      background: #ff7518;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    section {
+      margin-bottom: 35px;
+      scroll-margin-top: 70px;
+    }
+
+    .judul {
+      color: #c4161c;
+      text-align: center;
+    }
+
+    .keterangan {
+      color: #666;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .kartu {
+      background: white;
+      border: 1px solid #ffe0cc;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px #00000010;
+    }
+
+    .emoji {
+      font-size: 38px;
+    }
+
+    .kartu h3 {
+      color: #a9161c;
+      font-size: 17px;
+      min-height: 38px;
+    }
+
+    .harga {
+      color: #e65b13;
+      font-weight: bold;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 12px;
+      background: #d71920;
+      color: white;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #ff7518;
+    }
+
+    .kartu button {
+      width: 100%;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px;
+      margin: 6px 0 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      background: white;
+      font: inherit;
+    }
+
+    #keranjang,
+    #pemesanan {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 10px #00000010;
+    }
+
+    .item-pesanan {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .nama-item {
+      overflow-wrap: anywhere;
+    }
+
+    .aksi-pesanan {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .aksi-pesanan button {
+      padding: 5px 10px;
+      background: #ff7518;
+    }
+
+    .total {
+      text-align: right;
+      color: #c4161c;
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .tombol-reset {
+      background: #555;
+      margin-top: 12px;
+    }
+
+    #form-pemesanan {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    #form-pemesanan label {
+      display: block;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    #form-pemesanan button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      background: #168b45;
+      font-size: 16px;
+    }
+
+    #form-pemesanan button:hover {
+      background: #106d35;
+    }
+
+    .info {
+      background: #fff0df;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #941015;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 28px;
+      }
+
+      main {
+        padding: 12px;
+      }
+
+      .item-pesanan {
+        align-items: flex-start;
+      }
+
+      .nama-item {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌶️ Seblak Nampol 🌶️</h1>
+    <p>Pedasnya bikin nagih, pilihannya bikin ketagihan!</p>
+    <p>🍜 Makanan Enak • 🥤 Minuman Segar • ❤️ Harga Bersahabat</p>
+  </header>
+
+  <nav>
+    <a href="#seblak">🍜 Seblak</a>
+    <a href="#topping">🧀 Topping</a>
+    <a href="#minuman">🥤 Minuman</a>
+    <a href="#tambahan">🍟 Makanan Lain</a>
+    <a href="#keranjang">🛒 Keranjang</a>
+    <a href="#pemesanan">📝 Pesan</a>
+  </nav>
+
+  <main>
+    <section id="seblak">
+      <h2 class="judul">🍜 Menu Seblak</h2>
+      <p class="keterangan">Pilih menu dan tentukan level pedasmu!</p>
+      <div class="menu-container" id="daftar-menu"></div>
+    </section>
+
+    <section id="topping">
+      <h2 class="judul">🧀 Tambahan Topping</h2>
+      <p class="keterangan">Tambahkan topping favoritmu.</p>
+      <div class="menu-container" id="daftar-topping"></div>
+    </section>
+
+    <section id="minuman">
+      <h2 class="judul">🥤 Menu Minuman</h2>
+      <p class="keterangan">Minuman segar untuk menemani makananmu.</p>
+      <div class="menu-container" id="daftar-minuman"></div>
+    </section>
+
+    <section id="tambahan">
+      <h2 class="judul">🍟 Menu Makanan Lainnya</h2>
+      <p class="keterangan">Banyak pilihan selain seblak!</p>
+      <div class="menu-container" id="daftar-tambahan"></div>
+    </section>
+
+    <section id="keranjang">
+      <h2 class="judul">🛒 Keranjang Pesanan</h2>
+      <div id="daftar-pesanan">
+        <p>Belum ada pesanan.</p>
+      </div>
+
+      <div class="total" id="total">Total: Rp0</div>
+
+      <button class="tombol-reset" onclick="resetPesanan()">
+        Kosongkan Keranjang
+      </button>
+    </section>
+
+    <section id="pemesanan">
+      <h2 class="judul">📝 Formulir Pemesanan</h2>
+      <p class="keterangan">
+        Isi data di bawah untuk mengirim pesanan ke WhatsApp.
+      </p>
+
+      <form id="form-pemesanan">
+        <label for="nama">Nama Pemesan</label>
+        <input
+          type="text"
+          id="nama"
+          placeholder="Masukkan nama kamu"
+          required
+        >
+
+        <label for="telepon">Nomor WhatsApp Pemesan</label>
+        <input
+          type="tel"
+          id="telepon"
+          placeholder="Contoh: 081234567890"
+          required
+        >
+
+        <label for="metode">Metode Pesanan</label>
+        <select id="metode" required>
+          <option value="">Pilih metode pesanan</option>
+          <option value="Ambil sendiri">Ambil sendiri</option>
+          <option value="Diantar">Diantar ke alamat</option>
+        </select>
+
+        <label for="alamat">Alamat Pengantaran</label>
+        <textarea
+          id="alamat"
+          rows="3"
+          placeholder="Masukkan alamat lengkap"
+          required
+        ></textarea>
+
+        <label for="pembayaran">Metode Pembayaran</label>
+        <select id="pembayaran" required>
+          <option value="">Pilih metode pembayaran</option>
+          <option value="Tunai">Tunai</option>
+          <option value="Transfer Bank">Transfer Bank</option>
+          <option value="QRIS">QRIS</option>
+        </select>
+
+        <label for="catatan">Catatan Tambahan</label>
+        <textarea
+          id="catatan"
+          rows="3"
+          placeholder="Contoh: level pedas dikurangi"
+        ></textarea>
+
+        <div class="info">
+          Pastikan menu dan jumlah pesanan sudah benar sebelum mengirim.
+          Harga belum termasuk ongkos kirim jika ada.
+        </div>
+
+        <button type="submit">📲 Kirim Pesanan ke WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Seblak Nampol</p>
+    <p>Terima kasih sudah memesan ❤️</p>
+  </footer>
+
+  <script>
+    const menu = [
+      { nama: "Seblak Original", harga: 10000, emoji: "🍜" },
+      { nama: "Seblak Bakso", harga: 12000, emoji: "🍲" },
+      { nama: "Seblak Sosis", harga: 12000, emoji: "🌭" },
+      { nama: "Seblak Ceker", harga: 15000, emoji: "🍗" },
+      { nama: "Seblak Komplit", harga: 18000, emoji: "🥘" },
+      { nama: "Seblak Seafood", harga: 20000, emoji: "🦐" }
+    ];
+
+    const topping = [
+      { nama: "Bakso", harga: 2000, emoji: "🍡" },
+      { nama: "Sosis", harga: 2500, emoji: "🌭" },
+      { nama: "Ceker", harga: 4000, emoji: "🍗" },
+      { nama: "Telur", harga: 3000, emoji: "🥚" },
+      { nama: "Makaroni", harga: 2000, emoji: "🍝" },
+      { nama: "Kerupuk", harga: 1500, emoji: "🥨" },
+      { nama: "Mie", harga: 2000, emoji: "🍜" },
+      { nama: "Kwetiau", harga: 2500, emoji: "🍝" },
+      { nama: "Cuanki", harga: 2500, emoji: "🍲" },
+      { nama: "Siomay", harga: 2500, emoji: "🥟" },
+      { nama: "Dumpling Ayam", harga: 3000, emoji: "🥟" },
+      { nama: "Dumpling Keju", harga: 3000, emoji: "🧀" },
+      { nama: "Crab Stick", harga: 3000, emoji: "🦀" },
+      { nama: "Udang", harga: 4000, emoji: "🦐" },
+      { nama: "Cumi", harga: 4000, emoji: "🦑" },
+      { nama: "Fish Roll", harga: 3000, emoji: "🍥" },
+      { nama: "Otak-otak", harga: 2500, emoji: "🍢" },
+      { nama: "Tahu", harga: 2000, emoji: "🧈" },
+      { nama: "Jamur Enoki", harga: 3000, emoji: "🍄" },
+      { nama: "Jamur Kuping", harga: 2500, emoji: "🍄" },
+      { nama: "Cilok", harga: 2000, emoji: "🍡" },
+      { nama: "Pangsit", harga: 2500, emoji: "🥟" },
+      { nama: "Ceker Mercon", harga: 4500, emoji: "🌶️" },
+      { nama: "Keju", harga: 3000, emoji: "🧀" },
+      { nama: "Mozzarella", harga: 4000, emoji: "🧀" },
+      { nama: "Sayur Sawi", harga: 1500, emoji: "🥬" },
+      { nama: "Daging Ayam", harga: 4000, emoji: "🍗" },
+      { nama: "Daging Sapi", harga: 5000, emoji: "🥩" },
+      { nama: "Fish Ball", harga: 3000, emoji: "🍥" },
+      { nama: "Telur Puyuh", harga: 2500, emoji: "🥚" }
+    ];
+
+    const minuman = [
+      { nama: "Es Teh", harga: 4000, emoji: "🧋" },
+      { nama: "Teh Hangat", harga: 3000, emoji: "🍵" },
+      { nama: "Es Jeruk", harga: 5000, emoji: "🍊" },
+      { nama: "Jeruk Hangat", harga: 4500, emoji: "🍊" },
+      { nama: "Es Lemon Tea", harga: 6000, emoji: "🍋" },
+      { nama: "Es Milo", harga: 6000, emoji: "🥤" },
+      { nama: "Es Cokelat", harga: 7000, emoji: "🍫" },
+      { nama: "Susu Cokelat", harga: 6000, emoji: "🥛" },
+      { nama: "Susu Putih", harga: 5000, emoji: "🥛" },
+      { nama: "Kopi Susu", harga: 7000, emoji: "☕" },
+      { nama: "Es Cappuccino", harga: 8000, emoji: "☕" },
+      { nama: "Es Matcha", harga: 8000, emoji: "🍵" },
+      { nama: "Es Taro", harga: 8000, emoji: "🥤" },
+      { nama: "Es Mangga", harga: 7000, emoji: "🥭" },
+      { nama: "Jus Alpukat", harga: 10000, emoji: "🥑" }
+    ];
+
+    const menuTambahan = [
+      { nama: "Mie Pedas", harga: 10000, emoji: "🍜" },
+      { nama: "Mie Nyemek", harga: 12000, emoji: "🍝" },
+      { nama: "Mie Goreng", harga: 10000, emoji: "🍜" },
+      { nama: "Kwetiau Goreng", harga: 12000, emoji: "🍝" },
+      { nama: "Bakmi Goreng", harga: 12000, emoji: "🍜" },
+      { nama: "Nasi Goreng", harga: 12000, emoji: "🍛" },
+      { nama: "Nasi Goreng Spesial", harga: 16000, emoji: "🍛" },
+      { nama: "Rice Bowl Ayam", harga: 15000, emoji: "🍱" },
+      { nama: "Ayam Geprek", harga: 15000, emoji: "🍗" },
+      { nama: "Ayam Crispy", harga: 12000, emoji: "🍗" },
+      { nama: "Kentang Goreng", harga: 8000, emoji: "🍟" },
+      { nama: "Sosis Bakar", harga: 7000, emoji: "🌭" },
+      { nama: "Sosis Goreng", harga: 7000, emoji: "🌭" },
+      { nama: "Nugget Ayam", harga: 8000, emoji: "🍗" },
+      { nama: "Dimsum Ayam", harga: 10000, emoji: "🥟" },
+      { nama: "Dimsum Mentai", harga: 14000, emoji: "🥟" },
+      { nama: "Pangsit Goreng", harga: 8000, emoji: "🥟" },
+      { nama: "Pangsit Kuah", harga: 9000, emoji: "🥟" },
+      { nama: "Corndog Mozarella", harga: 10000, emoji: "🧀" },
+      { nama: "Hot Dog", harga: 12000, emoji: "🌭" },
+      { nama: "Burger Mini", harga: 10000, emoji: "🍔" },
+      { nama: "Sandwich", harga: 10000, emoji: "🥪" },
+      { nama: "Cireng", harga: 6000, emoji: "🍘" },
+      { nama: "Cireng Isi", harga: 8000, emoji: "🍘" },
+      { nama: "Cimol", harga: 6000, emoji: "🍡" },
+      { nama: "Cilok Bumbu Kacang", harga: 7000, emoji: "🍡" },
+      { nama: "Basreng Pedas", harga: 7000, emoji: "🌶️" },
+      { nama: "Makaroni Pedas", harga: 6000, emoji: "🍝" },
+      { nama: "Tahu Crispy", harga: 7000, emoji: "🧈" },
+      { nama: "Pisang Cokelat", harga: 8000, emoji: "🍌" },
+      { nama: "Pisang Keju", harga: 8000, emoji: "🍌" },
+      { nama: "Roti Bakar", harga: 10000, emoji: "🍞" },
+      { nama: "Martabak Mini", harga: 8000, emoji: "🥞" },
+      { nama: "Sate Bakso", harga: 7000, emoji: "🍢" },
+      { nama: "Sate Sosis", harga: 7000, emoji: "🍢" }
+    ];
+
+    let pesanan = [];
+
+    function rupiah(angka) {
+      return "Rp" + angka.toLocaleString("id-ID");
+    }
+
+    function buatKartu(item, jenis, index) {
+      const kartu = document.createElement("div");
+      kartu.className = "kartu";
+
+      let levelHTML = "";
+
+      if (jenis === "menu") {
+        levelHTML = `
+          <label for="level-${index}">Level pedas:</label>
+          <select id="level-${index}">
+            <option value="0">Level 0 - Tidak Pedas</option>
+            <option value="1">Level 1 - Sedikit Pedas</option>
+            <option value="2">Level 2 - Pedas</option>
+            <option value="3">Level 3 - Lebih Pedas</option>
+            <option value="4">Level 4 - Sangat Pedas</option>
+            <option value="5">Level 5 - Extra Pedas</option>
+          </select>
+        `;
+      }
+
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.textContent = item.emoji;
+
+      const nama = document.createElement("h3");
+      nama.textContent = item.nama;
+
+      const harga = document.createElement("p");
+      harga.className = "harga";
+      harga.textContent = rupiah(item.harga);
+
+      kartu.append(emoji, nama, harga);
+
+      if (jenis === "menu") {
+        const label = document.createElement("label");
+        label.htmlFor = "level-" + index;
+        label.textContent = "Level pedas:";
+
+        const select = document.createElement("select");
+        select.id = "level-" + index;
+
+        [
+          ["0", "Level 0 - Tidak Pedas"],
+          ["1", "Level 1 - Sedikit Pedas"],
+          ["2", "Level 2 - Pedas"],
+          ["3", "Level 3 - Lebih Pedas"],
+          ["4", "Level 4 - Sangat Pedas"],
+          ["5", "Level 5 - Extra Pedas"]
+        ].forEach(([value, text]) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = text;
+          select.appendChild(option);
+        });
+
+        kartu.append(label, select);
+      }
+
+      const tombol = document.createElement("button");
+      tombol.type = "button";
+      tombol.textContent = "+ Tambah Pesanan";
+      tombol.addEventListener("click", () => tambah(jenis, index));
+
+      kartu.appendChild(tombol);
+      return kartu;
+    }
+
+    function tampilkanMenu() {
+      const daftar = [
+        [menu, "menu", "daftar-menu"],
+        [topping, "topping", "daftar-topping"],
+        [minuman, "minuman", "daftar-minuman"],
+        [menuTambahan, "tambahan", "daftar-tambahan"]
+      ];
+
+      daftar.forEach(([sumber, jenis, id]) => {
+        const wadah = document.getElementById(id);
+        sumber.forEach((item, index) => {
+          wadah.appendChild(buatKartu(item, jenis, index));
+        });
+      });
+    }
+
+    function tambah(jenis, index) {
+      let sumber;
+
+      if (jenis === "menu") sumber = menu;
+      else if (jenis === "topping") sumber = topping;
+      else if (jenis === "minuman") sumber = minuman;
+      else sumber = menuTambahan;
+
+      const item = sumber[index];
+      let namaPesanan = item.nama;
+
+      if (jenis === "menu") {
+        const level = document.getElementById("level-" + index).value;
+        namaPesanan += " (Level " + level + ")";
+      } else if (jenis === "topping") {
+        namaPesanan = "Topping " + item.nama;
+      }
+
+      const ditemukan = pesanan.find(p => p.nama === namaPesanan);
+
+      if (ditemukan) {
+        ditemukan.jumlah++;
+      } else {
+        pesanan.push({
+          nama: namaPesanan,
+          harga: item.harga,
+          jumlah: 1
+        });
+      }
+
+      tampilkanPesanan();
+    }
+
+    function ubahJumlah(index, perubahan) {
+      pesanan[index].jumlah += perubahan;
+
+      if (pesanan[index].jumlah <= 0) {
+        pesanan.splice(index, 1);
+      }
+
+      tampilkanPesanan();
+    }
+
+    function tampilkanPesanan() {
+      const daftar = document.getElementById("daftar-pesanan");
+      daftar.innerHTML = "";
+
+      if (pesanan.length === 0) {
+        const kosong = document.createElement("p");
+        kosong.textContent = "Belum ada pesanan.";
+        daftar.appendChild(kosong);
+      }
+
+      pesanan.forEach((item, index) => {
+        const baris = document.createElement("div");
+        baris.className = "item-pesanan";
+
+        const nama = document.createElement("span");
+        nama.className = "nama-item";
+        nama.textContent =
+          item.nama + " × " + item.jumlah + " = " +
+          rupiah(item.harga * item.jumlah);
+
+        const aksi = document.createElement("div");
+        aksi.className = "aksi-pesanan";
+
+        const kurang = document.createElement("button");
+        kurang.type = "button";
+        kurang.textContent = "−";
+        kurang.setAttribute("aria-label", "Kurangi " + item.nama);
+        kurang.addEventListener("click", () => ubahJumlah(index, -1));
+
+        const jumlah = document.createElement("span");
+        jumlah.textContent = item.jumlah;
+
+        const tambahBtn = document.createElement("button");
+        tambahBtn.type = "button";
+        tambahBtn.textContent = "+";
+        tambahBtn.setAttribute("aria-label", "Tambah " + item.nama);
+        tambahBtn.addEventListener("click", () => ubahJumlah(index, 1));
+
+        aksi.append(kurang, jumlah, tambahBtn);
+        baris.append(nama, aksi);
+        daftar.appendChild(baris);
+      });
+
+      const total = pesanan.reduce(
+        (jumlah, item) => jumlah + item.harga * item.jumlah,
+        0
+      );
+
+      document.getElementById("total").textContent =
+        "Total: " + rupiah(total);
+    }
+
+    function resetPesanan() {
+      if (pesanan.length === 0) {
+        alert("Keranjang masih kosong.");
+        return;
+      }
+
+      if (confirm("Yakin ingin mengosongkan semua pesanan?")) {
+        pesanan = [];
+        tampilkanPesanan();
+      }
+    }
+
+    document.getElementById("metode").addEventListener("change", function() {
+      const alamat = document.getElementById("alamat");
+
+      if (this.value === "Ambil sendiri") {
+        alamat.required = false;
+        alamat.placeholder = "Opsional untuk pesanan ambil sendiri";
+      } else {
+        alamat.required = true;
+        alamat.placeholder = "Masukkan alamat lengkap";
+      }
+    });
+
+    document.getElementById("form-pemesanan").addEventListener(
+      "submit",
+      function(event) {
+        event.preventDefault();
+
+        if (pesanan.length === 0) {
+          alert("Silakan pilih menu terlebih dahulu!");
+          document.getElementById("keranjang").scrollIntoView();
+          return;
+        }
+
+        const nama = document.getElementById("nama").value.trim();
+        const telepon = document.getElementById("telepon").value.trim();
+        const alamat = document.getElementById("alamat").value.trim();
+        const metode = document.getElementById("metode").value;
+        const pembayaran = document.getElementById("pembayaran").value;
+        const catatan = document.getElementById("catatan").value.trim();
+
+        if (!nama || !telepon || !metode || !pembayaran) {
+          alert("Mohon lengkapi data pemesanan.");
+          return;
+        }
+
+        if (metode === "Diantar" && !alamat) {
+          alert("Masukkan alamat pengantaran.");
+          return;
+        }
+
+        const total = pesanan.reduce(
+          (jumlah, item) => jumlah + item.harga * item.jumlah,
+          0
+        );
+
+        let rincian = "";
+
+        pesanan.forEach(item => {
+          rincian += "- " + item.nama + " x" + item.jumlah +
+            " = " + rupiah(item.harga * item.jumlah) + "\n";
+        });
+
+        const pesan =
+`HALO SEBLAK NAMPOL!
+Saya ingin memesan makanan.
+
+Nama: ${nama}
+Nomor WhatsApp: ${telepon}
+
+DAFTAR PESANAN:
+${rincian}
+TOTAL: ${rupiah(total)}
+
+Metode pesanan: ${metode}
+Alamat: ${alamat || "Ambil sendiri"}
+Pembayaran: ${pembayaran}
+Catatan: ${catatan || "-"}`;
+
+        // GANTI nomor ini dengan nomor WhatsApp pemilik toko.
+        // Gunakan kode negara 62 tanpa tanda + dan tanpa angka 0 awal.
+        const nomorToko = "6285876273959";
+
+        const url = "https://wa.me/" + nomorToko +
+          "?text=" + encodeURIComponent(pesan);
+
+        window.open(url, "_blank");
+      }
+    );
+
+    tampilkanMenu();
+    tampilkanPesanan();
+  </script>
+</body>
+</html>
